@@ -115,7 +115,7 @@ export default function RecentSessions() {
 
         <div className="recent-sessions-cta-wrap">
           <a
-            href={SESSIONS_MORE_DETAILS_URL}
+            href="https://www.instagram.com/s_tree_cyber_vikas?avpt=MXJjcnhxY3lrbG92OA=="
             target="_blank"
             rel="noopener noreferrer"
             className="recent-sessions-cta-btn"
