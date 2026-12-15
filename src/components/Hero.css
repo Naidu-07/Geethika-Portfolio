@@ -1,0 +1,685 @@
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background-color: transparent;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* =========================================================
+   Layer 1: Seamless Forest Ambient Light
+   ========================================================= */
+.hero__bg-base {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 58% 46% at 12% 16%, rgba(28, 72, 50, 0.42) 0%, rgba(8, 23, 16, 0) 70%),
+    radial-gradient(ellipse 48% 42% at 88% 26%, rgba(22, 60, 42, 0.36) 0%, rgba(8, 23, 16, 0) 68%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 96%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 96%);
+}
+
+/* Subtle film grain */
+.hero__grain {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 68%, transparent 98%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 68%, transparent 98%);
+}
+
+/* =========================================================
+   Layer 2: Oversized Faded GEETHIKA Background Typography
+   ========================================================= */
+.hero__bg-word-wrap {
+  position: absolute;
+  top: 11.2%;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+}
+
+.hero__bg-word {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(7.5rem, 23.2vw, 25.5rem);
+  line-height: 0.84;
+  letter-spacing: 0.022em;
+  text-transform: uppercase;
+  color: var(--bg-typography);
+  opacity: 0.82;
+  white-space: nowrap;
+  transform: scaleX(1.1);
+  transform-origin: center top;
+  will-change: transform, opacity;
+}
+
+/* =========================================================
+   Layer 3: Subtle Diagonal Forest-Emerald Light Streaks
+   ========================================================= */
+.hero__streaks {
+  position: absolute;
+  inset: -4% -8% 0 -8%;
+  z-index: 4;
+  pointer-events: none;
+  overflow: hidden;
+  will-change: transform;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 92%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 92%);
+}
+
+.hero__streak {
+  position: absolute;
+  display: block;
+  transform: rotate(-23deg);
+  border-radius: 999px;
+}
+
+/* Upper-right soft emerald streaks behind portrait back/head */
+.hero__streak--1 {
+  top: 30%;
+  right: -8%;
+  width: 58vw;
+  height: 110px;
+  background: linear-gradient(
+    90deg,
+    rgba(8, 23, 16, 0) 0%,
+    rgba(99, 199, 150, 0.14) 45%,
+    rgba(114, 221, 168, 0.2) 76%,
+    rgba(8, 23, 16, 0) 100%
+  );
+  filter: blur(18px);
+}
+
+.hero__streak--2 {
+  top: 41%;
+  right: -5%;
+  width: 48vw;
+  height: 26px;
+  background: linear-gradient(
+    90deg,
+    rgba(8, 23, 16, 0) 0%,
+    rgba(114, 221, 168, 0.16) 55%,
+    rgba(8, 23, 16, 0) 100%
+  );
+  filter: blur(11px);
+}
+
+/* Lower-left soft emerald streaks rising toward upper-right */
+.hero__streak--3 {
+  bottom: 9%;
+  left: -10%;
+  width: 64vw;
+  height: 105px;
+  background: linear-gradient(
+    90deg,
+    rgba(99, 199, 150, 0.16) 0%,
+    rgba(69, 166, 120, 0.12) 55%,
+    rgba(8, 23, 16, 0) 100%
+  );
+  filter: blur(20px);
+}
+
+.hero__streak--4 {
+  bottom: 4%;
+  left: 6%;
+  width: 44vw;
+  height: 18px;
+  background: linear-gradient(
+    90deg,
+    rgba(114, 221, 168, 0.14) 0%,
+    rgba(69, 166, 120, 0.1) 60%,
+    rgba(8, 23, 16, 0) 100%
+  );
+  filter: blur(8px);
+}
+
+/* =========================================================
+   Layer 4: Fine Halftone Dot Pattern Behind Portrait
+   ========================================================= */
+.hero__halftone {
+  position: absolute;
+  top: 19.5%;
+  left: 34.5%;
+  width: 42vw;
+  height: 73vh;
+  z-index: 5;
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgba(114, 221, 168, 0.22) 1.55px, transparent 1.7px);
+  background-size: 9px 9px;
+  -webkit-mask-image: radial-gradient(ellipse 52% 52% at 50% 48%, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.55) 48%, transparent 82%);
+  mask-image: radial-gradient(ellipse 52% 52% at 50% 48%, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.55) 48%, transparent 82%);
+  will-change: transform;
+}
+
+/* =========================================================
+   Layer 5: Cinematic Female Portrait
+   ========================================================= */
+.hero__portrait-stage {
+  position: absolute;
+  bottom: 0;
+  left: 36.2%;
+  width: clamp(380px, 43vw, 700px);
+  height: 75.5vh;
+  z-index: 10;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+  will-change: transform, opacity, clip-path;
+}
+
+.hero__portrait-float {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  will-change: transform;
+  /* Soft blush-pink bottom fade on the portrait itself */
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 1) 76%,
+    rgba(0, 0, 0, 0.55) 89%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 1) 76%,
+    rgba(0, 0, 0, 0.55) 89%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.hero__portrait-img {
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* =========================================================
+   Layer 6: Foreground Hero Content (Left) & Expertise (Right)
+   ========================================================= */
+.hero__content {
+  position: absolute;
+  left: 5.3%;
+  top: 42.2%;
+  z-index: 15;
+}
+
+.hero__heading-clip {
+  display: inline-block;
+  overflow-x: visible;
+  overflow-y: clip;
+  padding-bottom: 0.04em;
+  padding-right: 4vw;
+}
+
+.hero__heading {
+  display: inline-block;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-weight: 600;
+  font-size: clamp(3rem, 5.65vw, 5.4rem);
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #faf9f5;
+  white-space: nowrap;
+  transform: none;
+  transform-origin: left center;
+  will-change: transform, opacity;
+}
+
+.hero__description-group {
+  margin-top: clamp(1.2rem, 2.4vh, 1.9rem);
+  margin-left: 0.2%;
+  max-width: clamp(340px, 30.8vw, 456px);
+  font-family: var(--font-sans);
+}
+
+.hero__roles {
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero__role-text {
+  grid-area: 1 / 1;
+  display: block;
+  font-family: var(--font-sans);
+  font-size: clamp(0.84rem, 1.05vw, 1.02rem);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #72dda8;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+}
+
+.hero__role-text.is-active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero__role-text.is-exiting {
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero__role-text.is-waiting {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: none;
+}
+
+.hero__desc-divider {
+  display: block;
+  width: 44px;
+  height: 2px;
+  margin: 0.85rem 0;
+  background-color: var(--burgundy-primary);
+  border-radius: 999px;
+}
+
+.hero__mission {
+  font-size: clamp(0.88rem, 1.05vw, 0.98rem);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.005em;
+  color: var(--text-muted);
+}
+
+.hero__cta-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: clamp(1.25rem, 2.1vw, 2.1rem);
+  margin-top: clamp(1.5rem, 3.4vh, 2.5rem);
+  margin-left: 0.2%;
+}
+
+/* Primary CTA Button */
+.hero__btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  min-width: 248px;
+  height: 58px;
+  padding: 0 1.65rem;
+  background-color: #1c573c;
+  color: #ffffff;
+  border: 1px solid rgba(114, 221, 168, 0.34);
+  border-radius: 0;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.28s ease, transform 0.28s ease, border-color 0.28s ease;
+}
+
+.hero__btn-primary-arrow {
+  display: inline-block;
+  font-size: 1.05rem;
+  line-height: 1;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero__btn-primary:hover {
+  background-color: #25704e;
+  border-color: rgba(114, 221, 168, 0.65);
+}
+
+.hero__btn-primary:hover .hero__btn-primary-arrow {
+  transform: translateX(6px);
+}
+
+.hero__btn-primary:focus-visible,
+.hero__btn-secondary:focus-visible {
+  outline: 2px solid var(--burgundy-primary);
+  outline-offset: 4px;
+}
+
+/* Secondary Connect Button */
+.hero__btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.95rem;
+  background: transparent;
+  border: none;
+  padding: 0;
+  text-decoration: none;
+  cursor: pointer;
+  color: #faf9f5;
+}
+
+.hero__play-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background-color: #1c573c;
+  border: 1px solid rgba(114, 221, 168, 0.36);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+  flex-shrink: 0;
+}
+
+.hero__play-icon {
+  transform: translateX(1.5px);
+}
+
+.hero__play-text {
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #faf9f5;
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.hero__btn-secondary:hover .hero__play-circle {
+  transform: scale(1.07);
+  background-color: #25704e;
+}
+
+.hero__btn-secondary:hover .hero__play-text {
+  color: var(--burgundy-primary);
+}
+
+/* Right-Side Expertise List */
+.hero__expertise {
+  position: absolute;
+  right: 3.4%;
+  top: 61.5%;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.95rem, 1.95vh, 1.45rem);
+  max-width: clamp(200px, 16.5vw, 255px);
+}
+
+.hero__expertise-item {
+  font-family: var(--font-sans);
+  font-size: clamp(0.98rem, 1.45vw, 1.375rem);
+  font-weight: 400;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+  color: var(--text-muted);
+}
+
+.hero__expertise-item.is-active {
+  font-size: clamp(1.22rem, 1.85vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  color: var(--burgundy-primary);
+}
+
+/* =========================================================
+   Layer 7: Soft Gradient Bottom Blend
+   ========================================================= */
+.hero__bottom-blend {
+  display: none;
+}
+
+/* =========================================================
+   Showreel Modal
+   ========================================================= */
+.hero__modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: rgba(5, 14, 10, 0.68);
+  backdrop-filter: blur(6px);
+}
+
+.hero__modal {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  padding: 2.5rem 2.25rem;
+  background: #0d2117;
+  border: 1px solid rgba(114, 221, 168, 0.22);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.36);
+}
+
+.hero__modal-close {
+  position: absolute;
+  top: 1.15rem;
+  right: 1.15rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  color: #faf9f5;
+  cursor: pointer;
+}
+
+.hero__modal-eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.hero__modal-title {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--burgundy-primary);
+  margin-bottom: 1rem;
+}
+
+.hero__modal-body {
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: var(--text-primary);
+}
+
+.hero__modal-body code {
+  font-size: 0.88rem;
+  color: var(--burgundy-primary);
+  background: var(--bg-secondary);
+  padding: 0.12rem 0.38rem;
+}
+
+/* =========================================================
+   Responsive Desktop Adjustments (1024px - 1280px)
+   ========================================================= */
+@media (max-width: 1220px) and (min-width: 961px) {
+  .hero__portrait-stage {
+    left: 36.5%;
+    width: 40vw;
+    height: 72vh;
+  }
+
+  .hero__content {
+    left: 4.5%;
+    top: 41%;
+  }
+
+  .hero__expertise {
+    right: 2.8%;
+    max-width: 205px;
+  }
+}
+
+/* =========================================================
+   Tablet & Mobile Responsive Layout (<= 960px)
+   Carefully adapted composition: no shrinking, no cropped face
+   ========================================================= */
+@media (max-width: 960px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+    padding-bottom: 3rem;
+  }
+
+  .hero__bg-word-wrap {
+    top: 4.5rem;
+  }
+
+  .hero__bg-word {
+    font-size: clamp(4.8rem, 23vw, 11rem);
+    opacity: 0.82;
+  }
+
+  .hero__halftone {
+    top: 5.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 82vw;
+    height: 46vh;
+  }
+
+  .hero__portrait-stage {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    width: 100%;
+    max-width: 440px;
+    height: clamp(320px, 46vh, 450px);
+    margin: 0.6rem auto 0;
+    padding-inline: 1rem;
+    z-index: 10;
+  }
+
+  .hero__portrait-float {
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 1) 0%,
+      rgba(0, 0, 0, 1) 74%,
+      rgba(0, 0, 0, 0) 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 1) 0%,
+      rgba(0, 0, 0, 1) 74%,
+      rgba(0, 0, 0, 0) 100%
+    );
+  }
+
+  .hero__content {
+    position: relative;
+    left: auto;
+    top: auto;
+    max-width: 100%;
+    margin-top: -1.4rem;
+    padding-inline: 1.5rem;
+    z-index: 15;
+  }
+
+  .hero__heading-clip {
+    display: block;
+    padding-right: 0;
+  }
+
+  .hero__heading {
+    display: block;
+    font-size: clamp(2.4rem, 10.6vw, 4rem);
+    transform: none;
+  }
+
+  .hero__description-group {
+    margin-top: 0.85rem;
+    margin-left: 0;
+    max-width: 100%;
+  }
+
+  .hero__roles {
+    margin-top: 0.15rem;
+  }
+
+  .hero__role-text {
+    font-size: clamp(0.8rem, 3.25vw, 0.96rem);
+    line-height: 1.38;
+    letter-spacing: 0.12em;
+  }
+
+  .hero__desc-divider {
+    margin: 0.75rem 0;
+  }
+
+  .hero__mission {
+    font-size: clamp(0.9rem, 3.4vw, 1rem);
+  }
+
+  .hero__cta-group {
+    margin-top: 1.5rem;
+    margin-left: 0;
+    gap: 1rem 1.4rem;
+  }
+
+  .hero__btn-primary {
+    min-width: 215px;
+    height: 52px;
+    font-size: 0.84rem;
+  }
+
+  .hero__play-circle {
+    width: 48px;
+    height: 48px;
+  }
+
+  .hero__expertise {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero__portrait-stage {
+    height: clamp(275px, 41vh, 360px);
+  }
+
+  .hero__cta-group {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero__btn-primary {
+    width: 100%;
+    max-width: 280px;
+  }
+}
