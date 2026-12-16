@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Mic, Users, BookOpen, Heart, Plus } from 'lucide-react';
+import { Mic, Users, BookOpen, Heart, ChevronDown } from 'lucide-react';
 import { IMPACT_CARDS } from '../data/impactData';
 import './Impact.css';
 
@@ -132,7 +132,7 @@ export default function Impact() {
                       toggleCard(card.id);
                     }}
                   >
-                    <Plus size={14} strokeWidth={2} aria-hidden="true" />
+                    <ChevronDown size={14} strokeWidth={2} aria-hidden="true" />
                   </button>
                 </div>
                 <div

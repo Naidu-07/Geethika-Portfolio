@@ -67,17 +67,17 @@ export const EXPERIENCE_CARDS = [
     organization: 'School & College Awareness Sessions',
     stats: [
       {
-        target: 600,
+        target: 700,
         suffix: '+',
         padZero: false,
-        initialDisplay: '400+',
+        initialDisplay: '700+',
         label: 'Students Reached',
       },
       {
-        target: 5,
+        target: 4,
         suffix: '',
         padZero: true,
-        initialDisplay: '05',
+        initialDisplay: '04',
         label: 'Institutions Engaged',
       },
     ],
@@ -93,12 +93,6 @@ export const EXPERIENCE_CARDS = [
         subtitle: 'Cyber Security Awareness — School Session',
         topic:
         'Session on misinformation, forwards, safe online behaviour, and cyber hygiene for school students.',
-      },
-      {
-        name: 'Government Nursing College, Nalgonda',
-        subtitle: 'During Women Safety Wing Internship',
-        topic:
-          'Delivered a cybersecurity awareness session to nursing students on digital safety, online fraud, and safe reporting.',
       },
       {
         name: 'Narsimha Reddy Engineering College — 3rd-Year Cyber Security Students',
@@ -129,7 +123,7 @@ export const EXPERIENCE_CARDS = [
         alt: 'Cybersecurity awareness session at Sanskar Innovative School, Medchal',
       },
       {
-        src: '/images/session-nursing.webp',
+        src: '/images/session-srikrishna-group.webp',
         alt: 'Cybersecurity awareness session at Government Nursing College, Nalgonda',
       },
     ],

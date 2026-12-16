@@ -141,15 +141,9 @@
 .recent-sessions-marquee-track {
   display: flex;
   width: max-content;
-  animation: sessions-marquee 42s linear infinite;
+  animation: sessions-marquee 34s linear infinite;
+  animation-play-state: running;
   will-change: transform;
-}
-
-.recent-sessions-mobile-slider:hover .recent-sessions-marquee-track,
-.recent-sessions-mobile-slider.is-paused .recent-sessions-marquee-track,
-.recent-sessions-marquee-track:hover,
-.recent-sessions-marquee-track:has(.recent-sessions-slide:hover) {
-  animation-play-state: paused;
 }
 
 .recent-sessions-marquee-group {
@@ -174,17 +168,6 @@
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
 }
 
-.recent-sessions-marquee-track:has(.recent-sessions-slide:hover) .recent-sessions-slide:not(:hover) {
-  opacity: 0.65;
-}
-
-.recent-sessions-slide:hover {
-  transform: translateY(-4px) scale(1.03);
-  border-color: #72dda8;
-  box-shadow: 0 0 0 2px rgba(114, 221, 168, 0.45), 0 16px 34px rgba(0, 0, 0, 0.46);
-  z-index: 3;
-}
-
 .recent-sessions-slide-img {
   width: 100%;
   height: 100%;
@@ -194,17 +177,26 @@
   transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
 }
 
-.recent-sessions-slide:hover .recent-sessions-slide-img {
-  transform: scale(1.06);
-  filter: brightness(1.06) contrast(1.03);
+@media (hover: hover) and (pointer: fine) {
+  .recent-sessions-slide:hover {
+    transform: translateY(-4px) scale(1.03);
+    border-color: #72dda8;
+    box-shadow: 0 0 0 2px rgba(114, 221, 168, 0.45), 0 16px 34px rgba(0, 0, 0, 0.46);
+    z-index: 3;
+  }
+
+  .recent-sessions-slide:hover .recent-sessions-slide-img {
+    transform: scale(1.06);
+    filter: brightness(1.06) contrast(1.03);
+  }
 }
 
 @keyframes sessions-marquee {
   0% {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
   100% {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 

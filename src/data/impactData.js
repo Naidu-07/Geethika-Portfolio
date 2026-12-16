@@ -4,7 +4,7 @@ export const IMPACT_CARDS = [
     icon: 'mic',
     title: 'Cybersecurity Awareness Sessions',
     description:
-      'Delivered sessions to 400+ students across 4 institutions on cyber hygiene, online safety, phishing, password security, and responsible digital behaviour.',
+      'Delivered sessions to 700+ students across 4 institutions on cyber hygiene, online safety, phishing, password security, and responsible digital behaviour.',
   },
   {
     id: 'programs',

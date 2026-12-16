@@ -1,7 +1,17 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  Sparkles,
+  X,
+} from 'lucide-react';
 import { EXPERIENCE_CARDS } from '../data/experienceData';
 import { useMobileCardSwipe } from '../hooks/useMobileCardSwipe';
 import ExperienceCard from './ExperienceCard';
@@ -19,7 +29,20 @@ export default function Experience() {
   const scaleBRefs = useRef([]);
 
   const [activeMobileIndex, setActiveMobileIndex] = useState(0);
+  const [expandedMobileCard, setExpandedMobileCard] = useState(null);
+  const [isModalClosing, setIsModalClosing] = useState(false);
+  const [modalCollageIndex, setModalCollageIndex] = useState(0);
+  const [isCoverflowInView, setIsCoverflowInView] = useState(false);
+
+  const coverflowRef = useRef(null);
+  const cfSwipeRef = useRef(false);
+  const cfPointerStartRef = useRef(null);
+  const cfHoverTimerRef = useRef(null);
+  const cfHoverLockUntilRef = useRef(0);
+  const modalCloseTimerRef = useRef(null);
+
   const total = EXPERIENCE_CARDS.length;
+  const maxIndex = total - 1;
 
   const goPrevMobile = () => {
     setSlideDir(-1);
@@ -30,6 +53,122 @@ export default function Experience() {
     setSlideDir(1);
     setActiveMobileIndex((prev) => (prev + 1) % total);
   };
+
+  const openMobileModal = (card) => {
+    window.clearTimeout(modalCloseTimerRef.current);
+    setIsModalClosing(false);
+    setModalCollageIndex(0);
+    setExpandedMobileCard(card);
+  };
+
+  const closeMobileModal = () => {
+    if (!expandedMobileCard || isModalClosing) return;
+    setIsModalClosing(true);
+    modalCloseTimerRef.current = window.setTimeout(() => {
+      setExpandedMobileCard(null);
+      setIsModalClosing(false);
+    }, 320);
+  };
+
+  const cancelCoverflowHover = () => {
+    window.clearTimeout(cfHoverTimerRef.current);
+    cfHoverTimerRef.current = null;
+  };
+
+  const handleCoverflowHover = (e, index) => {
+    if (e.pointerType !== 'mouse' || index === activeMobileIndex) return;
+    if (cfHoverTimerRef.current || Date.now() < cfHoverLockUntilRef.current) return;
+
+    cfHoverTimerRef.current = window.setTimeout(() => {
+      cfHoverTimerRef.current = null;
+      cfHoverLockUntilRef.current = Date.now() + 800;
+      setSlideDir(index >= activeMobileIndex ? 1 : -1);
+      setActiveMobileIndex(index);
+    }, 120);
+  };
+
+  const handleCoverflowPointerDown = (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    cfPointerStartRef.current = { x: e.clientX, y: e.clientY };
+  };
+
+  const handleCoverflowPointerUp = (e) => {
+    const start = cfPointerStartRef.current;
+    cfPointerStartRef.current = null;
+    if (!start) return;
+    const dx = start.x - e.clientX;
+    const dy = start.y - e.clientY;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.1) {
+      cfSwipeRef.current = true;
+      window.setTimeout(() => {
+        cfSwipeRef.current = false;
+      }, 350);
+      if (dx > 0) {
+        goNextMobile();
+      } else {
+        goPrevMobile();
+      }
+    }
+  };
+
+  useEffect(() => {
+    return () => {
+      cancelCoverflowHover();
+      window.clearTimeout(modalCloseTimerRef.current);
+    };
+  }, []);
+
+  // Observe coverflow entrance on mobile
+  useEffect(() => {
+    const el = coverflowRef.current;
+    if (!el) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setIsCoverflowInView(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setIsCoverflowInView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.12 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  // Close mobile modal on Escape key or when switching to desktop breakpoint
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') closeMobileModal();
+    };
+    const mq = window.matchMedia('(min-width: 961px)');
+    const handleBreakpoint = (e) => {
+      if (e.matches) {
+        window.clearTimeout(modalCloseTimerRef.current);
+        setExpandedMobileCard(null);
+        setIsModalClosing(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    mq.addEventListener('change', handleBreakpoint);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      mq.removeEventListener('change', handleBreakpoint);
+    };
+  }, [expandedMobileCard, isModalClosing]);
+
+  // Lock background page scroll while mobile modal is open
+  useEffect(() => {
+    if (!expandedMobileCard) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [expandedMobileCard]);
 
   const { dragX, isSwiping, slideDir, setSlideDir, swipeHandlers } = useMobileCardSwipe({
     onPrev: () => setActiveMobileIndex((prev) => (prev - 1 + total) % total),
@@ -364,6 +503,131 @@ export default function Experience() {
           ))}
         </div>
 
+        {/* Mobile Coverflow Carousel (shown <= 960px; desktop deck stays untouched) */}
+        <div className="exp-mobile-coverflow" ref={coverflowRef}>
+          <div
+            className="exp-cf-viewport"
+            onPointerDown={handleCoverflowPointerDown}
+            onPointerUp={handleCoverflowPointerUp}
+            onPointerCancel={() => {
+              cfPointerStartRef.current = null;
+            }}
+          >
+            <div
+              className="exp-cf-track"
+              onKeyDown={(e) => {
+                if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+                  e.preventDefault();
+                  if (e.key === 'ArrowLeft') goPrevMobile();
+                  else goNextMobile();
+                }
+              }}
+            >
+              {EXPERIENCE_CARDS.map((card, index) => {
+                let offset = index - activeMobileIndex;
+                if (offset > maxIndex / 2) offset -= total;
+                if (offset < -maxIndex / 2) offset += total;
+                const isActive = offset === 0;
+                const distance = Math.abs(offset);
+
+                const bgSrc =
+                  card.mediaType === 'collage' ? card.collage?.[0]?.src : card.image?.src;
+                const isLogo = Boolean(card.image?.isLogo);
+                const badgeText =
+                  card.metaBadge ||
+                  (card.stats?.[0]
+                    ? `${card.stats[0].target}${card.stats[0].suffix} ${card.stats[0].label}`
+                    : card.categoryLabel);
+
+                return (
+                  <div
+                    key={card.id}
+                    className={`exp-cf-card ${isActive ? 'card--active' : ''} ${
+                      isCoverflowInView ? 'card--in-view' : 'card--pre-view'
+                    }`}
+                    style={{
+                      '--offset': offset,
+                      '--distance': distance,
+                      '--scale': 1 - distance * 0.16,
+                      '--depth': `${-distance * 240}px`,
+                      '--turn': `${-offset * 12}deg`,
+                      '--lean': `${offset * 8}deg`,
+                      '--stagger-delay': `${distance * 0.12}s`,
+                    }}
+                    role="button"
+                    tabIndex={isActive ? 0 : -1}
+                    aria-label={`${card.organization} — ${card.categoryLabel}`}
+                    onPointerMove={(e) => handleCoverflowHover(e, index)}
+                    onPointerLeave={cancelCoverflowHover}
+                    onClick={() => {
+                      if (cfSwipeRef.current) return;
+                      if (isActive) {
+                        openMobileModal(card);
+                      } else {
+                        setSlideDir(index >= activeMobileIndex ? 1 : -1);
+                        setActiveMobileIndex(index);
+                      }
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        if (isActive) {
+                          openMobileModal(card);
+                        } else {
+                          setSlideDir(index >= activeMobileIndex ? 1 : -1);
+                          setActiveMobileIndex(index);
+                        }
+                      }
+                    }}
+                  >
+                    <div className="exp-cf-spotlight" />
+                    <div className="exp-cf-shine" />
+
+                    <div
+                      className={`exp-cf-card-bg${isLogo ? ' exp-cf-card-bg--logo' : ''}`}
+                      style={bgSrc ? { backgroundImage: `url('${bgSrc}')` } : undefined}
+                    />
+                    <div className="exp-cf-card-gradient" />
+
+                    <div className="exp-cf-top-row">
+                      <span className="exp-cf-index-pill">
+                        {card.chapter} / 0{total}
+                      </span>
+                      <span className="exp-cf-expand-btn" aria-hidden="true">
+                        <ArrowUpRight size={15} />
+                      </span>
+                    </div>
+
+                    <div className="exp-cf-bottom-content">
+                      <span className="exp-cf-kicker">{card.categoryLabel}</span>
+                      <h3 className="exp-cf-title">{card.organization}</h3>
+                      <div className="exp-cf-badge-row">
+                        <span className="exp-cf-stat-badge">{badgeText}</span>
+                        <span className="exp-cf-click-hint">Click to inspect →</span>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="exp-cf-dots" aria-label="Select experience card">
+            {EXPERIENCE_CARDS.map((card, index) => (
+              <button
+                key={card.id}
+                type="button"
+                aria-label={`Show ${card.organization}`}
+                aria-pressed={index === activeMobileIndex}
+                onClick={() => {
+                  setSlideDir(index >= activeMobileIndex ? 1 : -1);
+                  setActiveMobileIndex(index);
+                }}
+              />
+            ))}
+          </div>
+        </div>
+
         {/* Mobile Compact Slider Controls (hidden on desktop) */}
         <div className="exp-mobile-nav" aria-label="Experience card slider controls">
           <span className="exp-mobile-nav__counter">
@@ -407,6 +671,194 @@ export default function Experience() {
           </div>
         </div>
       </div>
+
+      {expandedMobileCard &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            className={`exp-split-modal-overlay${isModalClosing ? ' is-closing' : ''}`}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={`exp-modal-title-${expandedMobileCard.id}`}
+          >
+            <div className="exp-split-modal-backdrop" onClick={closeMobileModal} />
+
+            <div className="exp-split-modal-container">
+              {(() => {
+                const isCollage =
+                  expandedMobileCard.mediaType === 'collage' &&
+                  expandedMobileCard.collage?.length > 0;
+                const activeImageSrc = isCollage
+                  ? expandedMobileCard.collage[modalCollageIndex]?.src
+                  : expandedMobileCard.image?.src;
+                const isLogo = Boolean(expandedMobileCard.image?.isLogo);
+                const badgeText =
+                  expandedMobileCard.metaBadge ||
+                  (expandedMobileCard.stats?.[0]
+                    ? `${expandedMobileCard.stats[0].target}${expandedMobileCard.stats[0].suffix} ${expandedMobileCard.stats[0].label}`
+                    : expandedMobileCard.categoryLabel);
+
+                return (
+                  <>
+                    <div
+                      className={`exp-split-modal-image-col${isLogo ? ' exp-split-modal-image-col--logo' : ''}`}
+                      style={
+                        activeImageSrc
+                          ? { backgroundImage: `url('${activeImageSrc}')` }
+                          : undefined
+                      }
+                    >
+                      <div className="exp-modal-image-gradient" />
+                      <div className="exp-modal-image-tag-badge">
+                        <span>{badgeText}</span>
+                      </div>
+
+                      {isCollage && expandedMobileCard.collage.length > 1 && (
+                        <div className="exp-modal-collage-controls">
+                          <button
+                            type="button"
+                            className="exp-modal-collage-btn"
+                            aria-label="Previous session photo"
+                            onClick={() =>
+                              setModalCollageIndex(
+                                (prev) =>
+                                  (prev - 1 + expandedMobileCard.collage.length) %
+                                  expandedMobileCard.collage.length
+                              )
+                            }
+                          >
+                            <ChevronLeft size={16} />
+                          </button>
+                          <div className="exp-modal-collage-dots">
+                            {expandedMobileCard.collage.map((photo, pIdx) => (
+                              <button
+                                key={photo.src}
+                                type="button"
+                                aria-label={`Show session photo ${pIdx + 1}`}
+                                aria-pressed={pIdx === modalCollageIndex}
+                                className={pIdx === modalCollageIndex ? 'is-active' : ''}
+                                onClick={() => setModalCollageIndex(pIdx)}
+                              />
+                            ))}
+                          </div>
+                          <button
+                            type="button"
+                            className="exp-modal-collage-btn"
+                            aria-label="Next session photo"
+                            onClick={() =>
+                              setModalCollageIndex(
+                                (prev) => (prev + 1) % expandedMobileCard.collage.length
+                              )
+                            }
+                          >
+                            <ChevronRight size={16} />
+                          </button>
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="exp-split-modal-content-col">
+                      <button
+                        type="button"
+                        className="exp-modal-close-button"
+                        onClick={closeMobileModal}
+                        aria-label="Close modal"
+                      >
+                        <X size={20} />
+                      </button>
+
+                      <div className="exp-modal-content-scroll">
+                        <span className="exp-modal-kicker">
+                          {expandedMobileCard.chapter} · {expandedMobileCard.categoryLabel}
+                        </span>
+
+                        <h2
+                          id={`exp-modal-title-${expandedMobileCard.id}`}
+                          className="exp-modal-title"
+                        >
+                          {expandedMobileCard.organization}
+                        </h2>
+
+                        {(expandedMobileCard.subOrganization || expandedMobileCard.role) && (
+                          <p className="exp-modal-tagline">
+                            {expandedMobileCard.subOrganization || expandedMobileCard.role}
+                          </p>
+                        )}
+
+                        <div className="exp-modal-spec-row">
+                          <span className="exp-modal-spec-badge">
+                            <Sparkles size={13} className="exp-modal-spec-icon" />
+                            {badgeText}
+                          </span>
+                          {expandedMobileCard.role && expandedMobileCard.subOrganization && (
+                            <span className="exp-modal-spec-audit">
+                              {expandedMobileCard.role}
+                            </span>
+                          )}
+                        </div>
+
+                        <hr className="exp-modal-divider" />
+
+                        {expandedMobileCard.responsibilities && (
+                          <div className="exp-modal-features-list">
+                            <h4>KEY RESPONSIBILITIES</h4>
+                            {expandedMobileCard.responsibilities.map((item) => (
+                              <div key={item} className="exp-modal-feature-item">
+                                <CheckCircle2 size={16} className="exp-modal-check-icon" />
+                                <span>{item}</span>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+
+                        {expandedMobileCard.stats && (
+                          <div className="exp-modal-stats-row">
+                            {expandedMobileCard.stats.map((stat) => (
+                              <div key={stat.label} className="exp-modal-stat-box">
+                                <span className="exp-modal-stat-value">
+                                  {stat.padZero && stat.target < 10
+                                    ? `0${stat.target}`
+                                    : `${stat.target}${stat.suffix}`}
+                                </span>
+                                <span className="exp-modal-stat-label">{stat.label}</span>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+
+                        {expandedMobileCard.institutions && (
+                          <div className="exp-modal-institutions">
+                            <h4>INSTITUTIONS ENGAGED</h4>
+                            {expandedMobileCard.institutions.map((inst) => (
+                              <div key={inst.name} className="exp-modal-inst-item">
+                                <p className="exp-modal-inst-name">{inst.name}</p>
+                                {inst.subtitle && (
+                                  <p className="exp-modal-inst-sub">{inst.subtitle}</p>
+                                )}
+                                <p className="exp-modal-inst-topic">{inst.topic}</p>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+
+                        {expandedMobileCard.skills && (
+                          <div className="exp-modal-skills">
+                            {expandedMobileCard.skills.map((skill) => (
+                              <span key={skill} className="exp-modal-skill-tag">
+                                {skill}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </>
+                );
+              })()}
+            </div>
+          </div>,
+          document.body
+        )}
     </section>
   );
 }

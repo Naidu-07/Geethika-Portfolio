@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Compass, GraduationCap, Target, Plus } from 'lucide-react';
+import { Compass, GraduationCap, Target, ChevronDown } from 'lucide-react';
 import './About.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -203,7 +203,7 @@ export default function About() {
                   </span>
                   <span className="about__subhead">Areas of Interest</span>
                   <span className="about__acc-toggle" aria-hidden="true">
-                    <Plus size={14} strokeWidth={2} />
+                    <ChevronDown size={14} strokeWidth={2} />
                   </span>
                 </button>
                 <div
@@ -237,7 +237,7 @@ export default function About() {
                   </span>
                   <span className="about__subhead">Education</span>
                   <span className="about__acc-toggle" aria-hidden="true">
-                    <Plus size={14} strokeWidth={2} />
+                    <ChevronDown size={14} strokeWidth={2} />
                   </span>
                 </button>
                 <div
@@ -265,7 +265,7 @@ export default function About() {
                   </span>
                   <span className="about__subhead">Career Goal</span>
                   <span className="about__acc-toggle" aria-hidden="true">
-                    <Plus size={14} strokeWidth={2} />
+                    <ChevronDown size={14} strokeWidth={2} />
                   </span>
                 </button>
                 <div

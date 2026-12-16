@@ -126,45 +126,223 @@
   .hero-navbar__drawer {
     position: fixed;
     inset: 0;
-    z-index: 40;
+    z-index: 9990;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    padding: 5.5rem 2rem 3rem;
-    background: linear-gradient(160deg, var(--bg-main) 0%, var(--bg-secondary) 100%);
+    justify-content: space-between;
+    padding: 1.35rem 1.5rem 2.25rem;
+    background: linear-gradient(180deg, #071911 0%, #040e09 55%, #030a07 100%);
     opacity: 0;
+    visibility: hidden;
     pointer-events: none;
-    transform: translateY(-12px);
-    transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    transform: translate3d(0, -10px, 0) scale(0.985);
+    will-change: transform, opacity;
+    transition:
+      opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 0.3s;
+    overflow: hidden;
   }
 
   .hero-navbar__drawer.is-open {
     opacity: 1;
+    visibility: visible;
     pointer-events: auto;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0) scale(1);
+    transition:
+      opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 0s;
+  }
+
+  .hero-navbar__drawer-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: url('/images/mobile-menu-shield-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.085;
+    -webkit-mask-image: radial-gradient(
+      ellipse 78% 62% at 50% 50%,
+      rgba(0, 0, 0, 1) 20%,
+      rgba(0, 0, 0, 0.45) 65%,
+      transparent 100%
+    );
+    mask-image: radial-gradient(
+      ellipse 78% 62% at 50% 50%,
+      rgba(0, 0, 0, 1) 20%,
+      rgba(0, 0, 0, 0.45) 65%,
+      transparent 100%
+    );
+  }
+
+  .hero-navbar__drawer-glow {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse 85% 32% at 50% 0%,
+      rgba(99, 199, 150, 0.14) 0%,
+      transparent 75%
+    );
+  }
+
+  .hero-navbar__drawer-top {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .hero-navbar__drawer-brand {
+    font-family: var(--font-sans);
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #63c796;
+    text-decoration: none;
+    line-height: 1;
+    transition: opacity 0.2s ease;
+  }
+
+  .hero-navbar__drawer-brand:hover {
+    opacity: 0.85;
+  }
+
+  .hero-navbar__drawer-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: none;
+    background: transparent;
+    color: #d6e4dc;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: color 0.2s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .hero-navbar__drawer-close:hover {
+    color: #63c796;
+    transform: rotate(90deg);
   }
 
   .hero-navbar__drawer-nav {
+    position: relative;
+    z-index: 2;
+    margin: auto 0;
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    align-items: center;
+    justify-content: center;
+    gap: 1.45rem;
   }
 
   .hero-navbar__drawer-link {
-    font-family: var(--font-display);
-    font-size: 2.4rem;
-    font-weight: 800;
-    text-transform: uppercase;
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: var(--font-sans);
+    font-size: 1.32rem;
+    font-weight: 500;
     letter-spacing: 0.01em;
-    color: #FAF9F5;
+    color: #eef4f0;
     text-decoration: none;
-    line-height: 1.05;
-    transition: color 0.2s ease, transform 0.2s ease;
+    line-height: 1.25;
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+    transition:
+      opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .hero-navbar__drawer.is-open .hero-navbar__drawer-link {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition:
+      opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1) calc(0.05s + var(--nav-idx, 0) * 0.03s),
+      transform 0.38s cubic-bezier(0.22, 1, 0.36, 1) calc(0.05s + var(--nav-idx, 0) * 0.03s),
+      color 0.2s ease;
   }
 
   .hero-navbar__drawer-link:hover {
-    color: var(--burgundy-primary);
-    transform: translateX(6px);
+    color: #63c796;
+  }
+
+  .hero-navbar__drawer-link.is-active {
+    font-style: italic;
+    font-weight: 500;
+    color: #63c796;
+  }
+
+  .hero-navbar__drawer-link.is-active::after {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1.5px;
+    margin-top: 7px;
+    border-radius: 999px;
+    background-color: #63c796;
+  }
+
+  .hero-navbar__drawer-socials {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.65rem;
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+    transition:
+      opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .hero-navbar__drawer.is-open .hero-navbar__drawer-socials {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition:
+      opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0.22s,
+      transform 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.22s;
+  }
+
+  .hero-navbar__drawer-social {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    color: #63c796;
+    text-decoration: none;
+    transition: color 0.2s ease, transform 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .hero-navbar__drawer-social:hover {
+    color: #96ecc1;
+    transform: translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-navbar__drawer,
+  .hero-navbar__drawer.is-open,
+  .hero-navbar__drawer-link,
+  .hero-navbar__drawer.is-open .hero-navbar__drawer-link,
+  .hero-navbar__drawer-socials,
+  .hero-navbar__drawer.is-open .hero-navbar__drawer-socials,
+  .hero-navbar__drawer-close {
+    transition: none !important;
+    transform: none !important;
   }
 }

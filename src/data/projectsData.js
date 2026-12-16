@@ -1,7 +1,7 @@
 export const PROJECTS_DATA = [
   {
     id: 'secpay',
-    indexLabel: '02',
+    indexLabel: '01',
     eyebrow: '01 / FINTECH / BILLING SAAS',
     title: 'SecPay',
     description:
@@ -24,7 +24,7 @@ export const PROJECTS_DATA = [
   },
   {
     id: 'netops-copilot',
-    indexLabel: '01',
+    indexLabel: '02',
     eyebrow: '02 / AI / NETWORK OPERATIONS',
     title: 'NetOps Copilot',
     description:
@@ -40,7 +40,7 @@ export const PROJECTS_DATA = [
       'Python',
       'FastAPI',
       'MySQL',
-      'OpenAI API',
+      'Gemini API',
     ],
     githubUrl: 'https://github.com/geethikanageswar-design/NetOps-Copilot',
     mockup: {

@@ -579,6 +579,9 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    padding: 0 1rem;
     background: rgba(5, 17, 11, 0.48);
     -webkit-backdrop-filter: blur(2px);
     backdrop-filter: blur(2px);
@@ -597,18 +600,25 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0.68rem 1.45rem;
+    gap: 0.42rem;
+    padding: 0.68rem 1.35rem;
     border-radius: 999px;
     background: rgba(22, 68, 46, 0.94);
     border: 1px solid rgba(114, 221, 168, 0.55);
     color: #faf9f5;
     font-family: var(--font-sans);
-    font-size: 0.86rem;
+    font-size: 0.84rem;
     font-weight: 600;
     letter-spacing: 0.02em;
     cursor: pointer;
     box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
     transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .proj-video-overlay__btn--fullscreen {
+    background: rgba(11, 29, 20, 0.92);
+    border-color: rgba(114, 221, 168, 0.65);
+    color: #8dffec;
   }
 
   .proj-video-overlay__btn:hover,
@@ -617,6 +627,12 @@
     border-color: #72dda8;
     transform: scale(1.03);
     outline: none;
+  }
+
+  .proj-video-overlay__btn--fullscreen:hover,
+  .proj-video-overlay__btn--fullscreen:focus-visible {
+    background: #1c573c;
+    color: #ffffff;
   }
 
   .proj-slider-card__eyebrow {
@@ -760,4 +776,42 @@
   .proj-mobile-flip-back {
     transition: none;
   }
+}
+
+.proj-fullscreen-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(2, 10, 8, 0.96);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.proj-fullscreen-modal__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(114, 221, 168, 0.4);
+  background: rgba(11, 29, 20, 0.86);
+  color: #faf9f5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.proj-fullscreen-modal__video {
+  width: 100%;
+  max-width: 100%;
+  max-height: 90dvh;
+  border-radius: 12px;
+  background: #000000;
 }

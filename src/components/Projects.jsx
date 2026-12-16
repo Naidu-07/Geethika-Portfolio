@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowLeft, ArrowRight, ArrowUpRight, RotateCcw } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Maximize2, RotateCcw, X } from 'lucide-react';
 import { PROJECTS_DATA } from '../data/projectsData';
 import { useMobileCardSwipe } from '../hooks/useMobileCardSwipe';
 import './Projects.css';
@@ -22,6 +23,8 @@ export default function Projects() {
   );
   const [isVideoPausedOverlay, setIsVideoPausedOverlay] = useState(false);
   const [isFlipped, setIsFlipped] = useState(false);
+  const [isVideoFullscreen, setIsVideoFullscreen] = useState(false);
+  const [isFallbackFullscreen, setIsFallbackFullscreen] = useState(false);
   const isFirstRender = useRef(true);
 
   const total = PROJECTS_DATA.length;
@@ -55,6 +58,92 @@ export default function Projects() {
     }
   };
 
+  const handleMobileFullscreen = (e) => {
+    e.stopPropagation();
+    const video = videoRef.current;
+    if (!video) return;
+
+    resumeMobileVideo();
+
+    if (typeof video.requestFullscreen === 'function') {
+      video
+        .requestFullscreen()
+        .then(() => {
+          setIsVideoFullscreen(true);
+        })
+        .catch(() => {
+          setIsFallbackFullscreen(true);
+        });
+    } else if (typeof video.webkitEnterFullscreen === 'function') {
+      try {
+        video.webkitEnterFullscreen();
+        setIsVideoFullscreen(true);
+      } catch {
+        setIsFallbackFullscreen(true);
+      }
+    } else if (typeof video.webkitRequestFullscreen === 'function') {
+      video.webkitRequestFullscreen();
+      setIsVideoFullscreen(true);
+    } else if (typeof video.msRequestFullscreen === 'function') {
+      video.msRequestFullscreen();
+      setIsVideoFullscreen(true);
+    } else {
+      setIsFallbackFullscreen(true);
+    }
+  };
+
+  // Track native fullscreen exit events
+  useEffect(() => {
+    const syncFullscreen = () => {
+      const fsEl =
+        document.fullscreenElement ||
+        document.webkitFullscreenElement ||
+        document.msFullscreenElement;
+      const active = Boolean(fsEl && fsEl === videoRef.current);
+      setIsVideoFullscreen(active);
+      if (!active) {
+        resumeMobileVideo();
+      }
+    };
+
+    const videoEl = videoRef.current;
+    const handleWebkitEnd = () => {
+      setIsVideoFullscreen(false);
+      resumeMobileVideo();
+    };
+
+    document.addEventListener('fullscreenchange', syncFullscreen);
+    document.addEventListener('webkitfullscreenchange', syncFullscreen);
+    if (videoEl) {
+      videoEl.addEventListener('webkitendfullscreen', handleWebkitEnd);
+    }
+
+    return () => {
+      document.removeEventListener('fullscreenchange', syncFullscreen);
+      document.removeEventListener('webkitfullscreenchange', syncFullscreen);
+      if (videoEl) {
+        videoEl.removeEventListener('webkitendfullscreen', handleWebkitEnd);
+      }
+    };
+  }, [activeIndex]);
+
+  // Close fallback fullscreen modal on Escape key & lock scroll while open
+  useEffect(() => {
+    if (!isFallbackFullscreen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setIsFallbackFullscreen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [isFallbackFullscreen]);
+
   // Track mobile breakpoint (<= 960px) and reset flip state when switching to desktop
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 960px)');
@@ -62,6 +151,7 @@ export default function Projects() {
       setIsMobile(e.matches);
       if (!e.matches) {
         setIsFlipped(false);
+        setIsFallbackFullscreen(false);
         resumeMobileVideo();
       }
     };
@@ -74,6 +164,7 @@ export default function Projects() {
   useEffect(() => {
     setIsFlipped(false);
     setIsVideoPausedOverlay(false);
+    setIsFallbackFullscreen(false);
   }, [activeIndex]);
 
   // Scroll entrance animation
@@ -272,7 +363,7 @@ export default function Projects() {
                       muted
                       loop
                       playsInline
-                      controls={!isMobile}
+                      controls={!isMobile || isVideoFullscreen}
                       preload="metadata"
                       aria-label={project.mockup.video.ariaLabel}
                     />
@@ -289,6 +380,15 @@ export default function Projects() {
                         }}
                       >
                         Details
+                      </button>
+                      <button
+                        type="button"
+                        className="proj-video-overlay__btn proj-video-overlay__btn--fullscreen"
+                        onClick={handleMobileFullscreen}
+                        aria-label={`Play ${project.title} video in full screen`}
+                      >
+                        <Maximize2 size={14} strokeWidth={2} aria-hidden="true" />
+                        <span>Full Screen</span>
                       </button>
                     </div>
                   </div>
@@ -387,6 +487,37 @@ export default function Projects() {
           </div>
         </footer>
       </div>
+
+      {isFallbackFullscreen &&
+        project.mockup.video &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            className="proj-fullscreen-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${project.title} full screen video`}
+          >
+            <button
+              type="button"
+              className="proj-fullscreen-modal__close"
+              onClick={() => setIsFallbackFullscreen(false)}
+              aria-label="Exit full screen video"
+            >
+              <X size={20} strokeWidth={2} />
+            </button>
+            <video
+              className="proj-fullscreen-modal__video"
+              src={project.mockup.video.src}
+              autoPlay
+              controls
+              playsInline
+              loop
+              aria-label={project.mockup.video.ariaLabel}
+            />
+          </div>,
+          document.body
+        )}
     </section>
   );
 }

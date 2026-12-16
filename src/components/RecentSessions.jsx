@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import {
   SESSION_COLUMNS,
@@ -8,8 +8,6 @@ import {
 import './RecentSessions.css';
 
 export default function RecentSessions() {
-  const [sliderPaused, setSliderPaused] = useState(false);
-
   return (
     <section
       id="sessions"
@@ -62,25 +60,12 @@ export default function RecentSessions() {
           ))}
         </div>
 
-        {/* Mobile: Continuous horizontal slider that pauses and highlights on hover; clicking does nothing */}
+        {/* Mobile: Continuous horizontal slider */}
         <div
-          className={`recent-sessions-mobile-slider${sliderPaused ? ' is-paused' : ''}`}
+          className="recent-sessions-mobile-slider"
           aria-label="Cybersecurity awareness session slider"
-          onMouseEnter={() => setSliderPaused(true)}
-          onMouseLeave={() => setSliderPaused(false)}
-          onPointerEnter={() => setSliderPaused(true)}
-          onPointerLeave={() => setSliderPaused(false)}
-          onPointerDown={() => setSliderPaused(true)}
-          onPointerUp={() => setSliderPaused(false)}
-          onPointerCancel={() => setSliderPaused(false)}
-          onTouchStart={() => setSliderPaused(true)}
-          onTouchEnd={() => setSliderPaused(false)}
-          onTouchCancel={() => setSliderPaused(false)}
         >
-          <div
-            className="recent-sessions-marquee-track"
-            style={sliderPaused ? { animationPlayState: 'paused' } : undefined}
-          >
+          <div className="recent-sessions-marquee-track">
             <div className="recent-sessions-marquee-group">
               {ALL_SESSIONS.map((item) => (
                 <div key={`slide-a-${item.id}`} className="recent-sessions-slide">
@@ -102,7 +87,7 @@ export default function RecentSessions() {
                   <img
                     src={item.src}
                     alt=""
-                    loading="lazy"
+                    loading="eager"
                     decoding="async"
                     className="recent-sessions-slide-img"
                     style={item.objectPosition ? { objectPosition: item.objectPosition } : undefined}

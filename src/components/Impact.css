@@ -226,7 +226,7 @@
   }
 
   .impact-card.is-open .impact-card__toggle {
-    transform: rotate(45deg);
+    transform: rotate(180deg);
     border-color: rgba(114, 221, 168, 0.55);
     background: rgba(99, 199, 150, 0.14);
     color: var(--imp-burgundy);
