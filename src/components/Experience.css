@@ -769,7 +769,6 @@
     border: 1px solid var(--cf-border);
     box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
     user-select: none;
-    transform-style: preserve-3d;
     will-change: transform, opacity;
     transform: translate(-50%, -50%)
       translateX(calc(var(--offset) * var(--cover-gap)))
@@ -852,7 +851,7 @@
     inset: 0;
     background-size: cover;
     background-position: center;
-    transform: scale(1.02) translateZ(-10px);
+    transform: scale(1.02);
     transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
     z-index: 1;
   }
@@ -865,7 +864,7 @@
   }
 
   .exp-cf-card.card--active .exp-cf-card-bg {
-    transform: scale(1.06) translateZ(0px);
+    transform: scale(1.06);
   }
 
   .exp-cf-card-gradient {
