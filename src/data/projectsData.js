@@ -46,7 +46,7 @@ export const PROJECTS_DATA = [
     mockup: {
       windowTitle: 'NetOps Copilot / Workspace',
       video: {
-        src: '/videos/netops-forest-green.mp4',
+        src: '/videos/NetOps-Copilot-Enhanced.mp4',
         ariaLabel: 'NetOps Copilot workspace walkthrough video',
       },
       footnote: 'Product walkthrough · Watch Mode, Ask Mode, Analytics Studio & Report Center',
